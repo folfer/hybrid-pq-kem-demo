@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hybrid PQ KEM demo · ML-KEM-768 + X25519</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    pre { background: color-mix(in srgb, CanvasText 6%, Canvas); padding: 1rem; border-radius: 8px; min-height: 12rem; max-height: 60vh; overflow: auto; white-space: pre-wrap; word-break: break-all; font-size: .85rem; }
+    .warn { border-left: 4px solid #d97706; padding: .25rem .75rem; }
+    form { display: flex; gap: .5rem; margin: 1rem 0; }
+    input { flex: 1; padding: .5rem; font: inherit; }
+    button { padding: .5rem 1rem; font: inherit; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Hybrid post-quantum key agreement</h1>
+  <p>
+    Your browser generates an <strong>ML-KEM-768</strong> and an <strong>X25519</strong> key pair, the server encapsulates and
+    answers with its own X25519 key, both sides run <strong>HKDF-SHA256</strong> over both shared secrets and the transcript,
+    and every message after that is <strong>AES-256-GCM</strong>.
+  </p>
+  <p class="warn">Educational code. Not a vetted protocol: no authentication, so it does not stop an active man-in-the-middle.</p>
+
+  <button id="handshake" type="button">1. Run handshake</button>
+  <form id="form">
+    <label for="message" hidden>Message</label>
+    <input id="message" value="olá, mundo pós-quântico" autocomplete="off" />
+    <button id="send" type="submit" disabled>2. Send encrypted</button>
+  </form>
+  <pre id="log" aria-live="polite"></pre>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
