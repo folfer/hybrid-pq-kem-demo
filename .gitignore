@@ -1,0 +1,6 @@
+node_modules/
+dist/
+coverage/
+public/app.js
+.env*
+!.env.example
